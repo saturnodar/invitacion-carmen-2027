@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Una pequeña sorpresa ☾</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4eae1;color:#60464a;font-family:Georgia,serif}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:25px 18px;text-align:center}
+.screen.active{display:flex;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{width:100%;max-width:680px;background:#fffaf4;border:1px solid #e8d5c7;border-radius:22px;padding:35px 23px;box-shadow:0 15px 50px #76534b20}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;color:#a47776;text-transform:uppercase}
+h1{font-size:clamp(32px,8vw,48px);font-weight:normal;line-height:1.15;margin:20px 0;color:#754d53}
+p{font-size:18px;line-height:1.8;margin:15px auto;max-width:530px}
+button{border:0;border-radius:30px;background:#98636c;color:white;padding:16px 25px;margin:12px 5px;font-weight:bold;letter-spacing:1px;cursor:pointer}
+button.alt{background:transparent;color:#98636c;border:1px solid #c99ca0}
+button:active{transform:scale(.97)}
+.signature{margin-top:25px;font-size:14px;color:#a47776}
+.envelope{height:190px;width:min(290px,85%);margin:30px auto;position:relative;background:#e6d1c1;border-radius:5px;box-shadow:0 12px 25px #60464a20;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d4b9a7 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#d8c0af 50%) right/50% 100% no-repeat}
+.flap{position:absolute;inset:0 0 auto;height:60%;background:#f0dfd1;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
+.seal{position:absolute;z-index:3;left:50%;top:52%;transform:translate(-50%,-50%);width:55px;height:55px;border-radius:50%;background:#94545e;color:#fff4e8;display:grid;place-items:center;font-size:26px}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:14px;margin:15px 0}
+.hero{width:100%;height:250px;object-fit:cover;border-radius:14px;margin:15px 0}
+.small{font:12px Arial,sans-serif;color:#a47776;margin-top:20px}
+.music{position:fixed;right:13px;top:13px;z-index:10;background:#fffaf4;color:#80565d;border:1px solid #ddc8bb;padding:11px 15px}
+.gold{color:#b18a57}
+</style>
+</head>
+<body>
+
+<button class="music" onclick="musicToggle()" id="musicButton">♫ Música: OFF</button>
+
+<section class="screen active" id="s0">
+<div class="card">
+<div class="eyebrow">Una pequeña sorpresa</div>
+<div class="envelope"><div class="flap"></div><div class="seal">♡</div></div>
+<h1>Hola, Carmen...</h1>
+<p>He preparado algo especialmente para ti.</p>
+<p>No intentes adivinarlo. Solo tienes que abrirlo...</p>
+<button onclick="go(1)">ABRIR MI SOBRE</button>
+<div class="signature">☾ De Saturno, para Carmen</div>
+</div>
+</section>
+
+<section class="screen" id="s1">
+<div class="card">
+<div class="eyebrow">Unas palabras para ti</div>
+<img class="photo" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000" alt="Carta y escritura sobre papel">
+<h1>Querida Carmen:</h1>
+<p>A veces los mejores recuerdos comienzan con una pequeña invitación...</p>
+<p>Y hoy quiero proponerte algo especial. Algo que quizás algún día se convierta en uno de esos recuerdos que nos hagan sonreír.</p>
+<p>He pensado en una aventura que me encantaría compartir contigo.</p>
+<button onclick="go(2)">DESCUBRIR LA SORPRESA ✨</button>
+<div class="signature">Con cariño, ☾</div>
+</div>
+</section>
+
+<section class="screen" id="s2">
+<div class="card">
+<div class="eyebrow">Una invitación especial</div>
+<h1>Para Carmen Tezza</h1>
+<img class="hero" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200" alt="Tokio iluminado de noche">
+<h1>¡NOS VAMOS A JAPÓN! 🇯🇵</h1>
+<h1 class="gold">2027</h1>
+<p>Quiero que conozcamos juntos un país lleno de lugares increíbles, calles iluminadas, templos, paisajes preciosos y experiencias que algún día podamos recordar con una sonrisa.</p>
+<p><strong>Este será uno de los muchos países que conoceremos juntos. 🌍</strong></p>
+<button onclick="go(3)">CONTINUAR ☾</button>
+</div>
+</section>
+
+<section class="screen" id="s3">
+<div class="card">
+<div class="eyebrow">Una aventura nos espera</div>
+<img class="photo" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1000" alt="Paisaje tradicional de Japón">
+<h1>Entonces, Carmen...</h1>
+<p>¿Aceptas esta aventura conmigo?</p>
+<button onclick="go(4)">¡SÍ! ❤️</button>
+<button class="alt" onclick="go(5)">NO 🙈</button>
+<div class="signature">Sin presión, solo una invitación hecha con cariño.</div>
+</div>
+</section>
+
+<section class="screen" id="s4">
+<div class="card">
+<div class="eyebrow">Nuestra próxima aventura</div>
+<img class="photo" src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1000" alt="Calles de Japón">
+<h1>¡Tenemos un trato! ❤️</h1>
+<p>Nuestra aventura comienza en 2027 🇯🇵.</p>
+<p>Prepárate, futura viajera... Que este sea el primero de muchos viajes, nuevas aventuras, fotografías, risas y recuerdos que algún día podamos contar.</p>
+<p>Nos esperan muchos lugares por descubrir. 🌍</p>
+<h2>De Saturno, para Carmen ☾</h2>
+<button onclick="go(0)">VOLVER A VER LA SORPRESA</button>
+</div>
+</section>
+
+<section class="screen" id="s5">
+<div class="card">
+<div class="eyebrow">Está bien ☾</div>
+<h1>¿Segura? 🙈</h1>
+<p>Puedes volver a abrir esta invitación cuando quieras. ¡La aventura seguirá esperándonos!</p>
+<button onclick="go(3)">VOLVER A PENSARLO</button>
+<button class="alt" onclick="go(0)">VOLVER AL PRINCIPIO</button>
+</div>
+</section>
+
+<script>
+function go(n){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+let audioCtx=null,playing=false,timer=null;
+function musicToggle(){
+ const b=document.getElementById('musicButton');
+ if(playing){
+  clearInterval(timer);playing=false;
+  b.textContent='♫ Música: OFF';return;
+ }
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){b.textContent='♫ Música no disponible';return;}
+ audioCtx=audioCtx||new AC();
+ audioCtx.resume();
+ playing=true;b.textContent='♫ Música: ON';
+ const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+ let i=0;
+ function note(){
+  if(!playing)return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.value=notes[i++%notes.length];
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.12);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.4);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+1.5);
+ }
+ note();timer=setInterval(note,650);
+}
+</script>
+</body>
+</html>
