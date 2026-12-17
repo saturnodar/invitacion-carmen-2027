@@ -109,47 +109,47 @@ button:active{transform:scale(.97)}
 </section>
 
 
+
 <script>
+/* NAVEGACIÓN ENTRE PANTALLAS */
+function go(n) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("s" + n).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+/* MÚSICA DE PIANO */
 let audioCtx = null;
 let master = null;
 let musicPlaying = false;
 let musicTimer = null;
 
 const progression = [
-  [261.63,329.63,392.00,493.88], // Cmaj7
-  [246.94,293.66,392.00,493.88], // G
-  [220.00,261.63,329.63,392.00], // Am7
-  [174.61,220.00,261.63,329.63]  // Fmaj7
+  [261.63,329.63,392.00,493.88],
+  [246.94,293.66,392.00,493.88],
+  [220.00,261.63,329.63,392.00],
+  [174.61,220.00,261.63,329.63]
 ];
 
-const melody = [
-  [523.25,0],[493.88,1],[440.00,2],[392.00,3],
-  [440.00,4],[523.25,5],[587.33,6],[523.25,7],
-  [493.88,8],[440.00,9],[392.00,10],[329.63,11]
-];
-
-function pianoNote(freq, start, duration, volume=0.12) {
-  const partials = [
-    [1,1],
-    [2,0.22],
-    [3,0.07]
-  ];
-
-  partials.forEach(([harmonic, strength]) => {
+function pianoNote(freq, start, duration, volume) {
+  [1, 2, 3].forEach((harmonic, i) => {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
     osc.type = "sine";
-    osc.frequency.setValueAtTime(freq * harmonic, start);
+    osc.frequency.value = freq * harmonic;
+
+    const strength = [1, 0.22, 0.07][i];
 
     gain.gain.setValueAtTime(0.0001, start);
     gain.gain.exponentialRampToValueAtTime(
-      Math.max(0.0002, volume * strength),
-      start + 0.018
+      volume * strength, start + 0.025
     );
     gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      start + duration
+      0.0001, start + duration
     );
 
     osc.connect(gain);
@@ -166,33 +166,30 @@ function playPhrase() {
   const start = audioCtx.currentTime + 0.15;
 
   progression.forEach((chord, bar) => {
-    const barStart = start + bar * 3;
+    const t = start + bar * 3;
 
-    // Acordes suaves de piano
     chord.forEach((note, i) => {
-      pianoNote(note, barStart + i * 0.10, 3.2, 0.075);
+      pianoNote(note, t + i * 0.10, 3.2, 0.075);
     });
 
-    // Arpegios delicados
-    const pattern = [0,2,1,3,2,1];
-    pattern.forEach((index, i) => {
+    [0,2,1,3,2,1].forEach((index, i) => {
       pianoNote(
         chord[index] * 2,
-        barStart + 0.45 + i * 0.42,
+        t + 0.45 + i * 0.42,
         1.8,
         0.045
       );
     });
   });
 
-  // Melodía romántica
-  melody.forEach(([note, beat]) => {
-    pianoNote(
-      note,
-      start + beat * 0.95 + 0.25,
-      1.8,
-      0.065
-    );
+  const melody = [
+    523.25,493.88,440,392,
+    440,523.25,587.33,523.25,
+    493.88,440,392,329.63
+  ];
+
+  melody.forEach((note, i) => {
+    pianoNote(note, start + i * 0.95 + 0.25, 1.8, 0.065);
   });
 }
 
@@ -203,7 +200,7 @@ async function musicToggle() {
     const AC = window.AudioContext || window.webkitAudioContext;
 
     if (!AC) {
-      button.textContent = "♫ Audio no disponible";
+      button.textContent = "Audio no disponible";
       return;
     }
 
@@ -217,11 +214,8 @@ async function musicToggle() {
     musicPlaying = false;
     clearInterval(musicTimer);
 
-    master.gain.cancelScheduledValues(audioCtx.currentTime);
     master.gain.setTargetAtTime(
-      0,
-      audioCtx.currentTime,
-      0.25
+      0, audioCtx.currentTime, 0.25
     );
 
     button.textContent = "♫ Música: OFF";
@@ -230,11 +224,8 @@ async function musicToggle() {
 
     musicPlaying = true;
 
-    master.gain.cancelScheduledValues(audioCtx.currentTime);
     master.gain.setTargetAtTime(
-      0.8,
-      audioCtx.currentTime,
-      1.2
+      0.8, audioCtx.currentTime, 1.2
     );
 
     button.textContent = "♫ Música: ON";
